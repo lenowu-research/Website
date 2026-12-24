@@ -18,8 +18,21 @@ Drafts stay in your browser until you publish. Publishing makes one commit, and 
 | `index.html`, `css/site.css`, `js/site.js` | The public page |
 | `edit.html`, `css/edit.css`, `js/edit.js` | The edit page |
 | `assets/` | CV, photos and font. New uploads go to `assets/uploads/`. |
+| `.github/workflows/sync-cv.yml` | Copies the CV from Overleaf to the site |
 
 If the repository is renamed, change `REPO` at the top of `js/edit.js`.
+
+## Keep the CV in step with Overleaf
+
+Every 15 minutes a GitHub Actions job checks the Overleaf project. If it has changed, the job compiles it and replaces `assets/shaocheng-leno-wu-cv.pdf`. If the project does not compile, the site keeps the last good PDF.
+
+1. In Overleaf, open **Account Settings** and create a Git authentication token. This needs a plan with Git integration. Tokens last one year.
+2. In this repository, open **Settings > Secrets and variables > Actions** and add two repository secrets:
+   - `OVERLEAF_TOKEN`: the token
+   - `OVERLEAF_PROJECT_ID`: the part after `/project/` in the project's web address
+3. Open **Actions > Sync CV from Overleaf** and choose **Run workflow** to sync at once.
+
+The job runs only from the `main` branch. GitHub pauses scheduled jobs after 60 days without activity in the repository; turn it back on in the **Actions** tab. A CV replaced through `edit.html` is a separate file, so the site then stops showing the Overleaf version.
 
 ## Turn on GitHub Pages
 
