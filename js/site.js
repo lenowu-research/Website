@@ -115,6 +115,17 @@
     draw();
   }
 
+  // Shown while the owner keeps the site private. The real content is not in the published files then.
+  function closed(site) {
+    const name = site.profile?.name || '';
+    document.title = name;
+    document.head.append(Object.assign(document.createElement('meta'), { name: 'robots', content: 'noindex' }));
+    document.body.classList.add('closed');
+    $('copyright').textContent = `© ${new Date().getFullYear()} ${name}`;
+    $('main').innerHTML = `<h1>${esc(name)}</h1><p>This site is private while it is being updated. Please check back soon.</p>`;
+    draw();
+  }
+
   /* Highlight the section being read in the top bar */
   let ticking = false;
   function spy() {
@@ -206,6 +217,7 @@
     const s = document.createElement('script');
     s.src = 'content.js?t=' + Math.floor(Date.now() / 60000);
     s.onload = () => {
+      if (window.SITE.private) return closed(window.SITE);
       render(window.SITE);
       if (location.hash.length > 1) $(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
       if (!calm) {                       // one slow stretch and release on arrival

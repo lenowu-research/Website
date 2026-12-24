@@ -1,4 +1,6 @@
-/* The edit portal. Changes stay in this browser until "Publish" saves them to GitHub as one commit. */
+/* The edit portal. Changes stay in this browser until "Publish" saves them to GitHub as one commit.
+   While the site is private, the content is kept on the "draft" branch and main only holds a stub, so the
+   public address serves neither the text nor the files. */
 (() => {
   const $ = id => document.getElementById(id);
   const REPO = 'lenowu-research/Website', FILE = 'content.js', API = 'https://api.github.com/repos/' + REPO;
@@ -21,7 +23,7 @@
     title: 'Title', subtitle: 'Line under the title', date: 'Date', body: 'Text', venue: 'Journal or conference'
   };
 
-  let site, base, files = {}, current = 'profile', past = [], future = [], busy = false, openItems = new Set([0]);
+  let site, base, files = {}, current = 'profile', past = [], future = [], busy = false, isPublic = true, openItems = new Set([0]);
   let token = sessionStorage.getItem(TOKEN) || localStorage.getItem(TOKEN) || '';
 
   /* ---------- Uploaded files wait in IndexedDB (localStorage is too small for photos) ---------- */
@@ -47,20 +49,27 @@
     } catch { /* private window: uploads just do not survive a reload */ }
   };
   const clearFiles = () => { files = {}; return db('readwrite', s => s.clear()).catch(() => {}); };
-  const usedFiles = () => { const t = JSON.stringify(site); return Object.keys(files).filter(p => t.includes(JSON.stringify(p))); };
+  // Every file in this repository that the content points to
+  const refs = s => [...new Set((JSON.stringify(s).match(/"assets\/[^"\\]+"/g) || []).map(t => t.slice(1, -1)))];
 
   /* ---------- State ---------- */
   const say = (t, bad) => { $('status').textContent = t; $('status').classList.toggle('bad', !!bad); };
   const dirty = () => !same(site, base);
   function refresh() {
+    if (!site) return;
     const d = dirty();
+    $('state').textContent = isPublic ? 'Public' : 'Private';
+    $('state').classList.toggle('public', isPublic);
+    $('visibility').hidden = false; $('visibility').disabled = busy;
+    $('visibility').textContent = isPublic ? 'Make private' : 'Make public';
+    $('publish').textContent = isPublic ? 'Publish' : 'Save';
     $('publish').disabled = $('discard').disabled = !d || busy;
     $('undo').disabled = !past.length || busy; $('redo').disabled = !future.length || busy;
     $('account').textContent = token ? 'Disconnect GitHub' : 'Connect GitHub';
     if (d) {
-      try { localStorage.setItem(DRAFT, JSON.stringify({ site, base })); say('Draft saved in this browser. Not public yet.'); }
+      try { localStorage.setItem(DRAFT, JSON.stringify({ site, base })); say(isPublic ? 'Draft saved in this browser. Not public yet.' : 'Not saved to GitHub yet. Kept in this browser.'); }
       catch { say('This browser could not save the draft. Publish before you close this page.', true); }
-    } else { localStorage.removeItem(DRAFT); say('No unpublished changes.'); }
+    } else { localStorage.removeItem(DRAFT); say(isPublic ? 'No unpublished changes.' : 'All changes saved. Not on your public site.'); }
     preview();
   }
   function preview(goto) {
@@ -302,7 +311,7 @@
     if (r.ok) return r.json();
     const e = Error(r.status === 401 ? 'GitHub did not accept the token. It may have expired: connect again with a new one.'
       : r.status === 403 || (r.status === 404 && method !== 'GET' && body) ? 'The token cannot write to this repository. Give it Contents: Read and write for ' + REPO + '.'
-      : r.status === 422 || r.status === 409 ? 'The site changed on GitHub while publishing. Press Publish again.'
+      : r.status === 422 || r.status === 409 ? 'The site changed on GitHub while publishing. Try again.'
       : `GitHub answered with an error (${r.status}). Try again in a minute.`);
     e.status = r.status;
     throw e;
@@ -337,32 +346,74 @@
   $('token').onkeydown = e => { if (e.key === 'Enter') $('signGo').click(); };
   function signOut() { token = ''; sessionStorage.removeItem(TOKEN); localStorage.removeItem(TOKEN); refresh(); }
 
-  async function publish() {
-    if (busy || !dirty()) return;
-    if (!token) return signIn(publish);
-    busy = true; refresh(); document.body.inert = true; say('Publishing…');
+  const headOf = async branch => (await gh(`/git/ref/heads/${branch}`)).object.sha;
+  const draftHead = async () => { try { return await headOf('draft'); } catch (e) { if (e.status === 404) return null; throw e; } };
+  const treeOf = async commit => {
+    const root = (await gh(`/git/commits/${commit}`)).tree.sha;
+    const list = (await gh(`/git/trees/${root}?recursive=1`)).tree.filter(f => f.type === 'blob');
+    return { root, shas: Object.fromEntries(list.map(f => [f.path, f.sha])) };
+  };
+  const entry = (path, sha) => ({ path, mode: '100644', type: 'blob', sha });
+  const text = (path, content) => ({ path, mode: '100644', type: 'blob', content });
+  async function commit(message, parents, tree, base_tree) {
+    const t = await gh('/git/trees', base_tree ? { base_tree, tree } : { tree });
+    return (await gh('/git/commits', { message, tree: t.sha, parents })).sha;
+  }
+  const TYPES = { pdf: 'application/pdf', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif' };
+  // Private files are not on the public address, so the editor reads them from GitHub.
+  const fetchFiles = (paths, shas) => Promise.all(paths.filter(p => shas[p] && !files[p]).map(async p => {
+    const b = await gh('/git/blobs/' + shas[p]);
+    const blob = new Blob([Uint8Array.from(atob(b.content.replace(/\s/g, '')), c => c.charCodeAt(0))], { type: TYPES[p.split('.').pop().toLowerCase()] || '' });
+    files[p] = { blob, url: URL.createObjectURL(blob), sha: shas[p] };
+  }));
+
+  // Saves to GitHub. goPublic differs from isPublic when the owner flips the switch.
+  async function send(goPublic = isPublic) {
+    const flip = goPublic !== isPublic;
+    if (busy || (!flip && !dirty())) return;
+    if (!token) return signIn(() => send(goPublic));
+    if (flip && !await ask(goPublic ? 'Make your site public?' : 'Make your site private?',
+      goPublic ? 'Anyone with the address will see everything in the preview, including your CV file.'
+        : 'Visitors will see a short "please check back soon" page. Your content and CV leave the public address, and you can keep editing here.',
+      goPublic ? 'Make public' : 'Make private')) return;
+    busy = true; refresh(); document.body.inert = true; say(goPublic ? 'Publishing…' : 'Saving…');
     let msg, bad = false;
     try {
-      const branch = (await gh('')).default_branch;
-      const head = (await gh(`/git/ref/heads/${branch}`)).object.sha;
-      const live = await liveSite(head);
-      if (live && !same(live, base) && !same(live, site)) {
+      const branch = (await gh('')).default_branch, head = await headOf(branch), live = await liveSite(head);
+      if (live && !live.private !== isPublic) throw Error('The site was switched between public and private somewhere else. Refresh this page; your draft is kept.');
+      const draft = goPublic && isPublic ? null : await draftHead();
+      const latest = isPublic ? live : await liveSite(draft || live.from);
+      if (latest && !same(latest, base) && !same(latest, site)) {
         document.body.inert = false;
-        const yes = await ask('The site changed somewhere else', 'It was updated on GitHub after you started this draft. Publishing now replaces those updates with your version.', 'Publish my version');
-        if (!yes) throw Object.assign(Error('Not published. Your draft is still here.'), { calm: true });
+        const yes = await ask('The site changed somewhere else', 'It was updated on GitHub after you started this draft. Continuing replaces those updates with your version.', 'Use my version');
+        if (!yes) throw Object.assign(Error('Nothing was changed. Your draft is still here.'), { calm: true });
         document.body.inert = true;
       }
-      const tree = [{ path: FILE, mode: '100644', type: 'blob', content: pack(site) }];
-      for (const path of usedFiles()) {
-        const b = await gh('/git/blobs', { content: await toBase64(files[path].blob), encoding: 'base64' });
-        tree.push({ path, mode: '100644', type: 'blob', sha: b.sha });
+      const main = await treeOf(head), full = [text(FILE, pack(site))];
+      for (const path of refs(site)) {
+        const f = files[path];
+        if (f && !f.sha) f.sha = (await gh('/git/blobs', { content: await toBase64(f.blob), encoding: 'base64' })).sha;
+        const sha = f?.sha || main.shas[path];
+        if (sha) full.push(entry(path, sha));
       }
-      const parent = await gh(`/git/commits/${head}`);
-      const t = await gh('/git/trees', { base_tree: parent.tree.sha, tree });
-      const c = await gh('/git/commits', { message: 'Update site content', tree: t.sha, parents: [head] });
-      await gh(`/git/refs/heads/${branch}`, { sha: c.sha }, 'PATCH');
-      base = clone(site);
-      msg = 'Published. The public page updates in a minute or two.';
+      if (goPublic) {
+        const c = await commit(flip ? 'Make the site public' : 'Update site content', [head], full, main.root);
+        await gh(`/git/refs/heads/${branch}`, { sha: c }, 'PATCH');
+      } else {
+        const c = await commit('Save private draft', draft ? [draft] : [], full);
+        if (draft) await gh('/git/refs/heads/draft', { sha: c }, 'PATCH');
+        else await gh('/git/refs', { ref: 'refs/heads/draft', sha: c });
+        if (flip) {
+          const gone = Object.keys(main.shas).filter(p => /^assets\/(?!fonts\/|icon\.svg$)/.test(p)).map(p => entry(p, null));
+          const s = await commit('Make the site private', [head], [text(FILE, pack({ private: true, profile: { name: site.profile.name } })), ...gone], main.root);
+          await gh(`/git/refs/heads/${branch}`, { sha: s }, 'PATCH');
+          await fetchFiles(refs(site), main.shas);
+        }
+      }
+      base = clone(site); isPublic = goPublic;
+      db('readwrite', s => { refs(site).forEach(p => s.delete(p)); }).catch(() => {});
+      msg = goPublic ? 'Published. The public page updates in a minute or two.'
+        : flip ? 'Your site is private. The public page changes in a minute or two.' : 'Saved. Not on your public site.';
     } catch (e) { msg = e.message; bad = !e.calm; if (e.status === 401) signOut(); }
     busy = false; document.body.inert = false; refresh(); say(msg, bad);
   }
@@ -375,10 +426,12 @@
   $('add').onclick = () => $('addBox').showModal();
   $('undo').onclick = () => step(past, future);
   $('redo').onclick = () => step(future, past);
-  $('publish').onclick = publish;
-  $('account').onclick = () => token ? signOut() : signIn();
+  $('publish').onclick = () => send();
+  $('visibility').onclick = () => send(!isPublic);
+  $('unlock').onclick = () => signIn(boot);
+  $('account').onclick = () => { if (!token) return signIn(); signOut(); if (!isPublic) location.reload(); };
   $('discard').onclick = async () => {
-    if (!await ask('Discard your changes?', 'Everything you changed since the last publish will be removed.', 'Discard changes')) return;
+    if (!await ask('Discard your changes?', 'Everything you changed since you last saved to GitHub will be removed.', 'Discard changes')) return;
     site = clone(base); past = []; future = []; refresh(); draw();
   };
   document.querySelectorAll('.switch button').forEach(b => {
@@ -398,19 +451,37 @@
     if (e.data.edit) open(e.data.edit, false);
   });
 
+  const lock = on => { $('lock').hidden = !on; document.body.classList.toggle('locked', on); };
+  async function boot() {
+    let live = window.SITE;
+    say('Loading…');
+    try {
+      // The public copy can lag a minute behind GitHub after publishing, so ask GitHub first.
+      if (token || /\.github\.io$/.test(location.hostname)) {
+        try { live = await liveSite('HEAD') || live; } catch (e) { if (e.status === 401) throw e; }
+      }
+      isPublic = !live.private;
+      if (!isPublic && !token) { say(''); return lock(true); }
+      await loadFiles();
+      let draft = null;
+      try { draft = JSON.parse(localStorage.getItem(DRAFT)); } catch { /* unreadable draft */ }
+      if (!draft?.site?.profile || !Array.isArray(draft.site.sections)) { draft = null; await clearFiles(); }
+      if (!isPublic) {
+        const at = await draftHead() || live.from;
+        live = await liveSite(at);
+        await fetchFiles([...new Set([...refs(live), ...(draft ? refs(draft.site) : [])])], (await treeOf(at)).shas);
+      }
+      base = draft ? draft.base : live; site = draft ? draft.site : clone(live);
+      lock(false); refresh(); draw();
+    } catch (e) {
+      if (e.status === 401) { signOut(); isPublic = !window.SITE.private; if (isPublic) return boot(); }
+      if (!isPublic) lock(true);
+      say(e.message, true);
+    }
+  }
   const load = document.createElement('script');
   load.src = 'content.js?t=' + Date.now();
   load.onerror = () => say('The site content could not be loaded. Refresh the page.', true);
-  load.onload = async () => {
-    base = window.SITE;
-    await loadFiles();
-    // The public copy can lag a minute behind GitHub after publishing, so ask GitHub first.
-    if (/\.github\.io$/.test(location.hostname)) { try { base = await liveSite('HEAD') || base; } catch { /* use the public copy */ } }
-    let draft = null;
-    try { draft = JSON.parse(localStorage.getItem(DRAFT)); } catch { /* unreadable draft */ }
-    if (draft?.site?.profile && Array.isArray(draft.site.sections)) { site = draft.site; base = draft.base; }
-    else { site = clone(base); await clearFiles(); }
-    refresh(); draw();
-  };
+  load.onload = boot;
   document.head.append(load);
 })();

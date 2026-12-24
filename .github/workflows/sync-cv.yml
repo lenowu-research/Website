@@ -38,6 +38,10 @@ jobs:
           PROJECT_ID: ${{ secrets.OVERLEAF_PROJECT_ID }}
           OVERLEAF_TOKEN: ${{ secrets.OVERLEAF_TOKEN }}
         run: |
+          if head -n 3 content.js | grep -q '"private": true'; then
+            echo "::notice::The site is private, so the CV is not copied to it. This resumes when the site is public."
+            exit 0
+          fi
           if [ -z "$PROJECT_ID" ] || [ -z "$OVERLEAF_TOKEN" ]; then
             echo "::notice::Not set up yet: add the OVERLEAF_PROJECT_ID and OVERLEAF_TOKEN secrets."
             exit 0

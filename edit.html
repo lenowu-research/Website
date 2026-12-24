@@ -13,15 +13,23 @@
 <body data-pane="form">
 <header>
   <strong>Edit my site</strong>
+  <span id="state"></span>
   <span id="status" role="status"></span>
   <div class="tools">
     <button id="undo" type="button" disabled>Undo</button>
     <button id="redo" type="button" disabled>Redo</button>
     <button id="discard" type="button" disabled>Discard changes</button>
     <button id="account" type="button">Connect GitHub</button>
+    <button id="visibility" type="button" hidden></button>
     <button id="publish" type="button" class="main" disabled>Publish</button>
   </div>
 </header>
+
+<section id="lock" hidden>
+  <h1>Your site is private</h1>
+  <p>Connect GitHub to see and edit it.</p>
+  <button type="button" id="unlock" class="main">Connect GitHub</button>
+</section>
 
 <div class="switch" role="group" aria-label="View">
   <button type="button" data-pane="form" aria-pressed="true">Edit</button>
