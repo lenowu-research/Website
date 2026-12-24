@@ -4,7 +4,7 @@ window.SITE = {
     "shortName": "Leno Wu",
     "headline": "Biomechanics PhD student and sports lover",
     "motto": "Never the best, but never give up.",
-    "photo": "assets/avatar.jpg",
+    "photo": "assets/uploads/my15f4gy-converted-headshot-max1000.jpg",
     "photoAlt": "Portrait of Leno Wu",
     "affiliation": "University of Illinois Urbana-Champaign",
     "location": "Urbana, IL",
