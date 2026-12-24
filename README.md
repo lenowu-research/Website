@@ -1,39 +1,26 @@
-# Shaocheng (Leno) Wu Personal Website
+# Shaocheng (Leno) Wu: personal website
 
-This is a static personal website. Open `index.html` in a browser to view it.
+A static site for GitHub Pages. There is nothing to install or build.
 
-Current assets:
+## Change the site
 
-- `assets/leno-profile-photo.jpg`: web-ready profile photo.
-- `assets/shaocheng-leno-wu-cv.pdf`: downloadable comprehensive CV.
-- `index.html`: homepage content and structure.
-- `styles.css`: visual design and responsive layout.
-- `script.js`: navigation and section highlighting.
+1. Open the site and choose **Edit this site** at the bottom, or go to `edit.html`.
+2. Edit the profile, or add, reorder, hide and delete sections. The preview updates as you type.
+3. Press **Publish**. The first time, the page explains how to create a GitHub access token.
 
-No build step is required.
+Drafts stay in your browser until you publish. Publishing makes one commit, and the public page follows in a minute or two.
 
-## Put It Online With GitHub Pages
+## Files
 
-1. Create a new GitHub repository, for example `leno-website`.
-2. Upload everything in this folder to that repository:
-   `index.html`, `styles.css`, `script.js`, `assets/`, and `.nojekyll`
-3. In GitHub, open the repository settings.
-4. Open `Pages`.
-5. Under `Build and deployment`, choose:
-   `Source` = `Deploy from a branch`
-6. Choose:
-   `Branch` = `main`
-   `Folder` = `/ (root)`
-7. Save and wait for GitHub to publish the site.
+| File | What it is |
+| --- | --- |
+| `content.js` | All text on the site. The edit page writes this file. |
+| `index.html`, `css/site.css`, `js/site.js` | The public page |
+| `edit.html`, `css/edit.css`, `js/edit.js` | The edit page |
+| `assets/` | CV, photos and font. New uploads go to `assets/uploads/`. |
 
-Your site URL will usually be:
+If the repository is renamed, change `REPO` at the top of `js/edit.js`.
 
-`https://YOUR_GITHUB_USERNAME.github.io/REPOSITORY_NAME/`
+## Turn on GitHub Pages
 
-Example:
-
-`https://yourname.github.io/leno-website/`
-
-## Why `.nojekyll` Is Included
-
-GitHub Pages sometimes runs Jekyll by default. This site does not need Jekyll, so `.nojekyll` tells GitHub Pages to serve the files directly as a plain static website.
+In the repository, open **Settings > Pages**, choose **Deploy from a branch**, then `main` and `/ (root)`.

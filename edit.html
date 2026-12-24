@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Edit my site</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/edit.css">
+</head>
+<body data-pane="form">
+<header>
+  <strong>Edit my site</strong>
+  <span id="status" role="status"></span>
+  <div class="tools">
+    <button id="undo" type="button" disabled>Undo</button>
+    <button id="redo" type="button" disabled>Redo</button>
+    <button id="discard" type="button" disabled>Discard changes</button>
+    <button id="account" type="button">Connect GitHub</button>
+    <button id="publish" type="button" class="main" disabled>Publish</button>
+  </div>
+</header>
+
+<div class="switch" role="group" aria-label="View">
+  <button type="button" data-pane="form" aria-pressed="true">Edit</button>
+  <button type="button" data-pane="view" aria-pressed="false">Preview</button>
+</div>
+
+<main>
+  <nav aria-label="Parts of the site">
+    <button type="button" id="goProfile" class="part">Profile</button>
+    <h2>Sections</h2>
+    <ul id="parts"></ul>
+    <button type="button" id="add" class="wide">Add section</button>
+  </nav>
+  <div id="form"></div>
+  <iframe id="view" src="index.html?preview" title="Preview of the site"></iframe>
+</main>
+
+<dialog id="addBox" aria-labelledby="addT">
+  <h2 id="addT">What kind of section?</h2>
+  <div id="kinds"></div>
+  <p class="end"><button type="button" data-close>Cancel</button></p>
+</dialog>
+
+<dialog id="signBox" aria-labelledby="signT">
+  <h2 id="signT">Connect GitHub</h2>
+  <p>Only you can publish. GitHub checks an access token that you create once.</p>
+  <ol>
+    <li><a id="tokenLink" target="_blank" rel="noopener">Open GitHub's token page</a>.</li>
+    <li>Under <b>Repository access</b>, choose <b>Only select repositories</b> and pick <b class="repoName"></b>.</li>
+    <li>Under <b>Permissions</b>, set <b>Contents</b> to <b>Read and write</b>.</li>
+    <li>Generate the token, copy it and paste it here.</li>
+  </ol>
+  <label for="token">Access token</label>
+  <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+  <label class="check"><input id="keep" type="checkbox"> Keep me connected on this computer</label>
+  <p class="note">The token stays in this browser and is sent only to GitHub. Leave the box unticked on a shared computer.</p>
+  <p id="signErr" class="err" role="alert"></p>
+  <p class="end"><button type="button" data-close>Cancel</button><button type="button" id="signGo" class="main">Connect</button></p>
+</dialog>
+
+<dialog id="askBox" aria-labelledby="askT">
+  <h2 id="askT"></h2><p id="askP"></p>
+  <p class="end"><button type="button" id="askNo">Cancel</button><button type="button" id="askYes" class="main"></button></p>
+</dialog>
+
+<script src="js/edit.js"></script>
+</body>
+</html>
