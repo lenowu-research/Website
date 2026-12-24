@@ -58,7 +58,8 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends latexmk \
             texlive-latex-base texlive-latex-recommended texlive-latex-extra \
-            texlive-fonts-recommended texlive-fonts-extra texlive-plain-generic
+            texlive-fonts-recommended texlive-fonts-extra texlive-plain-generic \
+            lmodern tex-gyre
 
       - name: Compile the CV
         if: steps.overleaf.outputs.changed == 'true'
