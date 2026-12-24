@@ -4,17 +4,11 @@ A static site for GitHub Pages. There is nothing to install or build.
 
 ## Change the site
 
-1. Go to `edit.html` on the site. Visitors see no link to it, so bookmark it.
+1. Go to `edit.html` on the site and connect GitHub. Only an account that can write to this repository gets in. Visitors see no link to this page, so bookmark it.
 2. Edit the profile, or add, reorder, hide and delete sections. The preview updates as you type.
-3. Press **Publish** (or **Save** while the site is private). The first time, the page explains how to create a GitHub access token.
+3. Press **Publish**.
 
 Drafts stay in your browser until you publish. Publishing makes one commit, and the public page follows in a minute or two.
-
-## Private and public
-
-**Make private** in the edit page swaps the public page for a short notice and takes the text, photos and CV off the public address. The content moves to the `draft` branch, where **Save** keeps updating it. **Make public** puts everything back.
-
-This hides the website, not the repository: while the repository is public, the `draft` branch and the history can be read on GitHub.
 
 ## Files
 
@@ -38,7 +32,7 @@ Every 15 minutes a GitHub Actions job checks the Overleaf project. If it has cha
    - `OVERLEAF_PROJECT_ID`: the part after `/project/` in the project's web address
 3. Open **Actions > Sync CV from Overleaf** and choose **Run workflow** to sync at once.
 
-The job runs only from the `main` branch, and does nothing while the site is private. GitHub pauses scheduled jobs after 60 days without activity in the repository; turn it back on in the **Actions** tab. A CV replaced through `edit.html` is a separate file, so the site then stops showing the Overleaf version.
+The job runs only from the `main` branch. GitHub pauses scheduled jobs after 60 days without activity in the repository; turn it back on in the **Actions** tab. A CV replaced through `edit.html` is a separate file, so the site then stops showing the Overleaf version.
 
 ## Turn on GitHub Pages
 

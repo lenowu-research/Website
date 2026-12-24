@@ -17,12 +17,10 @@ h2,p{margin:0}
 
 header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 16px;border-bottom:1px solid var(--line)}
 header strong{font-size:18px;font-weight:800}
-#state{border-radius:20px;padding:2px 12px;font-size:14px;font-weight:650;background:var(--ink);color:var(--bg)}
-#state:empty{display:none}
-#state.public{background:#1f7a45;color:#fff}
-#lock{margin:auto;text-align:center;padding:24px}
-#lock h1{font-size:30px;font-weight:800;margin:0 0 8px}
-#lock .main{margin-top:20px}
+#lock{display:none;margin:auto;text-align:center;padding:24px}
+#lock h1{font-size:30px;line-height:1.15;font-weight:800;margin:0 0 8px}
+#lock .main{margin-block:20px}
+.locked #lock{display:block}
 .locked>main,.locked>.switch,.locked .tools{display:none!important}
 #status{color:var(--soft);font-size:15px;flex:1 1 200px}
 #status.bad{color:var(--red);font-weight:600}

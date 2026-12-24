@@ -121,10 +121,6 @@ figcaption{font-size:14px;color:var(--soft);margin-top:6px}
 .foot a{color:#fff}
 .preview main>section:hover,.preview aside:hover{cursor:pointer;outline:2px solid var(--red);outline-offset:10px;border-radius:4px}
 
-.closed .top,.closed aside{display:none}
-.closed .page{display:block;text-align:center;padding-block:64px 96px}
-.closed main p{margin-top:14px;font-size:18px;color:var(--soft)}
-
 @media(max-width:900px){
   .page{grid-template-columns:minmax(0,1fr);gap:0;padding-inline:20px}
   aside{position:static}
