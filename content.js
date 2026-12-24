@@ -1,10 +1,10 @@
 window.SITE = {
   "profile": {
-    "name": "Shaocheng (Leno) Wu",
+    "name": "Shaocheng (Leno) Wu  吴劭诚",
     "shortName": "Leno Wu",
-    "headline": "Biomechanics PhD student and sports lover",
+    "headline": "Biomechanics PhD student and Huge Sports Lover",
     "motto": "Never the best, but never give up.",
-    "photo": "assets/uploads/my15f4gy-converted-headshot-max1000.jpg",
+    "photo": "assets/uploads/my15fqft-linkedln.jpg",
     "photoAlt": "Portrait of Leno Wu",
     "affiliation": "University of Illinois Urbana-Champaign",
     "location": "Urbana, IL",
