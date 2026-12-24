@@ -9,7 +9,7 @@ window.SITE = {
     "affiliation": "University of Illinois Urbana-Champaign",
     "location": "Urbana, IL",
     "email": "sw112@illinois.edu",
-    "cv": "assets/shaocheng-leno-wu-cv.pdf",
+    "cv": "assets/uploads/my15jf74-leno-wu-phd-cv-overleaf.pdf",
     "links": [
       {
         "label": "LinkedIn",
