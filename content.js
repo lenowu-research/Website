@@ -128,6 +128,12 @@ window.SITE = {
               "label": "",
               "url": "https://engineering.purdue.edu/ME/news/2025/winning-senior-design-projects-involve-autonomous-robots-bacteria-identification-and-achilles-tendon-monitoring"
             }
+          ],
+          "pdfs": [
+            {
+              "label": "463 S25 poster Holloway EcoTendon",
+              "url": "assets/uploads/my2ciw2r-463-s25-poster-holloway-ecotendon.pdf"
+            }
           ]
         },
         {
