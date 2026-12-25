@@ -109,13 +109,13 @@ window.SITE = {
       "title": "PhD Research Projects",
       "layout": "cards",
       "visible": true,
-      "intro": "I work in the [Image-Based Biomechanics Laboratory](https://publish.illinois.edu/luetkemeyer/), led by Callan Luetkemeyer. The long-term goal is to find soft-tissue microdamage and disease non-invasively, from the way the tissue deforms. That takes a reliable way to turn images into material properties, and an understanding of what those properties say about damage. Each of my projects takes on one of these.",
+      "intro": "I work in the [Image-Based Biomechanics (IBB) Laboratory](https://publish.illinois.edu/luetkemeyer/research/), led by Callan Luetkemeyer. We want to detect microscale signs of disease and injury non-invasively, from the way tissue deforms. That takes a reliable way to turn full-field images into material properties, and an understanding of what those properties say about damage. Each of my projects takes on one of these.",
       "items": [
         {
           "title": "Virtual Fields Method optimization",
           "subtitle": "Image-Based Biomechanics Laboratory, UIUC",
           "date": "2026 – present",
-          "body": "**Getting material properties we can trust from images of a deforming tissue.**\n\nThe Virtual Fields Method (VFM) finds constitutive parameters by balancing internal and external virtual work over a measured deformation field. It avoids the repeated finite element simulations that other inverse methods need, but the answer depends on which virtual fields are chosen and how noisy the images are.\n\nI work on choosing those fields better. In the sensitivity-based approach, the fields come from maps of where the stress responds most to each parameter. I am testing it on Ecoflex, a soft silicone, with the Ogden model. The aim is a method that holds up on real soft tissue, which is anisotropic, heterogeneous and hard to test.",
+          "body": "**Getting material properties we can trust from images of a deforming tissue.**\n\nThe Virtual Fields Method (VFM) finds constitutive parameters by balancing internal and external virtual work over a measured deformation field. It avoids the repeated finite element simulations that other inverse methods need, but the answer depends on which virtual fields are chosen and how noisy the images are.\n\nI work on choosing those fields better. In the sensitivity-based approach, the fields come from maps of where the stress responds most to each parameter. I am testing it on Ecoflex, a soft silicone, with the Ogden model. The aim is a method that holds up on real soft tissue, which is anisotropic and nonlinear, and on the MRI and ultrasound elastography that can measure it inside the body.",
           "tags": [
             "Virtual Fields Method",
             "Inverse Methods",
@@ -127,7 +127,7 @@ window.SITE = {
           "title": "Soft-tissue modeling of fatigue microdamage",
           "subtitle": "Image-Based Biomechanics Laboratory, UIUC",
           "date": "2026 – present",
-          "body": "**How do constitutive parameters evolve as fatigue-induced microdamage builds up?**\n\nWalking alone loads the tendons and ligaments of the leg thousands of times a day. Repeated loading can leave microdamage in the collagen long before anything tears, and there is no routine way to see it in a patient.\n\nThis project aims to determine which constitutive parameters, such as stiffness and anisotropy, change with microdamage, and how. If the link is consistent, those parameters become mechanical biomarkers: a way to measure tissue health without a biopsy, and to adjust training or treatment before an overuse injury happens.",
+          "body": "**How do constitutive parameters evolve as fatigue-induced microdamage builds up?**\n\nMany soft-tissue injuries, ACL tears among them, come from microdamage that accumulates over repeated loading, not from a single event. That damage cannot yet be detected in the body, and conventional stiffness measures miss it.\n\nThis project aims to determine how the parameters of a microstructure-informed constitutive model change as the damage grows. A parameter that tracks damage reliably can serve as a mechano-biomarker: a material property, measured from deformation, that reveals change in the collagen matrix. The long-term goal is to find tissue at risk, and adjust training or treatment, before it tears.",
           "tags": [
             "Constitutive Modeling",
             "Fatigue",
