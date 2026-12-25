@@ -66,6 +66,10 @@ main ul:not([class]){padding-left:1.1em}
 main ul:not([class]) li+li{margin-top:.3em}
 main li::marker{color:var(--red)}
 .links{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.pdfs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pdfs a{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:5px 14px 5px 6px;border:1px solid var(--line);border-radius:8px;color:var(--ink);font-size:15px;font-weight:600;line-height:1.3;text-decoration:none;overflow-wrap:anywhere}
+.pdfs a:hover{border-color:var(--red)}
+.pdfs span{flex:none;background:var(--red);color:var(--on);border-radius:5px;padding:3px 7px;font-size:13px;font-weight:700}
 .tags{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .tags li{background:var(--panel);border-radius:6px;padding:3px 10px;font-size:14px}
 .hint{border:1.5px dashed var(--line);border-radius:10px;padding:18px;color:var(--soft)}
@@ -87,7 +91,7 @@ main li::marker{color:var(--red)}
 .card .row+p:not(.sub){margin-top:6px}
 .card .tags{margin-top:auto;padding-top:16px}
 .card .tags li{padding:2px 9px}
-.card .links{margin-top:12px}
+.card .links,.card .pdfs{margin-top:12px}
 
 .time{list-style:none;padding:0}
 .time>li{display:grid;grid-template-columns:168px minmax(0,1fr);gap:22px}

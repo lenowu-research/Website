@@ -9,7 +9,7 @@
 
   const KINDS = {
     text: ['Text', 'Paragraphs, with a photo if you like', ['title', 'body', 'image', 'links']],
-    cards: ['Cards', 'Projects, hobbies, anything with a short summary', ['title', 'subtitle', 'date', 'body', 'tags', 'links', 'image']],
+    cards: ['Cards', 'Projects, hobbies, anything with a short summary', ['title', 'subtitle', 'date', 'body', 'pdfs', 'tags', 'links', 'image']],
     timeline: ['Timeline', 'Jobs, degrees, trips, in date order', ['title', 'subtitle', 'date', 'body', 'tags', 'links', 'image']],
     list: ['List', 'One line each: awards, talks, news', ['title', 'date', 'links']],
     gallery: ['Photo gallery', 'A grid of photos with captions', ['image', 'title']],
@@ -164,10 +164,25 @@
           const [blob, ext] = await shrink(f);
           await addFile(path = newPath(f.name, ext), blob);
         }
-        edit(() => done(path));
+        edit(() => done(path, f));
       } catch { say('That picture could not be read. Try a JPG or PNG.', true); }
     };
     return el('span', {}, input, btn(label, () => input.click()));
+  }
+  function pdfField(obj) {
+    const box = el('div', {}, el('span', { className: 'lab', textContent: 'PDF files' }));
+    (obj.pdfs || []).forEach((f, n) => {
+      const name = el('input', { value: f.label || '', placeholder: 'Name shown on the site', 'aria-label': 'PDF name' });
+      name.oninput = () => change(() => { f.label = name.value; }, true);
+      box.append(el('div', { className: 'file' }, name, el('div', { className: 'pic' },
+        el('a', { href: files[f.url]?.url || f.url, target: '_blank', rel: 'noopener', textContent: 'Open' }),
+        upload('Replace', 'application/pdf', p => { f.url = p; }),
+        btn('Remove', () => edit(() => obj.pdfs.splice(n, 1))))));
+    });
+    box.append(upload('Upload PDF', 'application/pdf', (url, file) => {
+      (obj.pdfs ||= []).push({ label: file.name.replace(/\.pdf$/i, '').replace(/[_-]+/g, ' ').trim(), url });
+    }), el('p', { className: 'note', textContent: 'A poster, report or slides, up to 20 MB each. Anyone can open it once you publish.' }));
+    return box;
   }
   function imageField(obj, key, altKey, label = 'Photo') {
     const src = files[obj[key]]?.url || obj[key];
@@ -248,7 +263,7 @@
       const sum = el('summary', { textContent: nameOf(i, k) });
       const rename = () => { sum.textContent = nameOf(i, k); };
       const body = el('div', {}, ...kind[2].map(f =>
-        f === 'tags' ? tagField(i) : f === 'links' ? linkField(i, s.layout === 'list' ? 1 : 9) : f === 'image' ? imageField(i, 'image', 'imageAlt')
+        f === 'tags' ? tagField(i) : f === 'pdfs' ? pdfField(i) : f === 'links' ? linkField(i, s.layout === 'list' ? 1 : 9) : f === 'image' ? imageField(i, 'image', 'imageAlt')
           : field(f === 'subtitle' && s.layout === 'publications' ? 'Authors' : f === 'title' && s.layout === 'gallery' ? 'Caption' : NAMES[f], i, f,
             { area: f === 'body' ? 6 : 0, after: rename })),
         el('div', { className: 'bar' },

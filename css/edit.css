@@ -50,6 +50,7 @@ textarea{resize:vertical;line-height:1.5;display:block}
 input[type=checkbox]{width:20px;height:20px;accent-color:var(--red);flex:none}
 .fmt{display:flex;gap:6px;margin-bottom:6px}.fmt button{min-height:34px;padding:0 10px;font-size:14px}
 .pair{display:grid;grid-template-columns:1fr 1.5fr auto;gap:8px;margin-bottom:8px}
+.file{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px}.file .pic{margin-top:8px}
 .pic span{position:relative}
 .pic{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .pic img{width:84px;height:84px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}

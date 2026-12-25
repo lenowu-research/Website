@@ -47,7 +47,10 @@
   const tags = i => i.tags?.length ? `<ul class="tags">${i.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : '';
   const links = i => {
     const l = (i.links || []).filter(x => url(x.url));
-    return l.length ? `<p class="links">${l.map(x => link(x.label || x.url, x.url)).join('')}</p>` : '';
+    const pdfs = (i.pdfs || []).filter(x => url(x.url));
+    return (pdfs.length ? `<p class="pdfs">${pdfs.map(x =>
+      `<a href="${esc(url(x.url))}" target="_blank" rel="noopener"><span>PDF</span>${esc(x.label || 'Open file')}</a>`).join('')}</p>` : '')
+      + (l.length ? `<p class="links">${l.map(x => link(x.label || x.url, x.url)).join('')}</p>` : '');
   };
   const image = i => url(i.image)
     ? `<img src="${esc(url(i.image))}" alt="${esc(i.imageAlt || i.title || '')}" loading="lazy">` : '';
@@ -77,7 +80,7 @@
         <iframe class="pdf" src="${esc(f)}#view=FitH" title="CV of ${esc(site.profile.name)}" loading="lazy"></iframe>` : '';
     }
   };
-  const filled = i => ['title', 'subtitle', 'date', 'body', 'image', 'venue'].some(k => i[k]) || i.tags?.length || i.links?.length;
+  const filled = i => ['title', 'subtitle', 'date', 'body', 'image', 'venue'].some(k => i[k]) || i.tags?.length || i.links?.length || i.pdfs?.length;
 
   function render(site) {
     const p = site.profile, nice = p.shortName || p.name;
