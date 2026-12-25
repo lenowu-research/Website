@@ -238,6 +238,29 @@ window.SITE = {
       ]
     },
     {
+      "id": "interests",
+      "title": "Interests",
+      "layout": "photos",
+      "visible": true,
+      "intro": "",
+      "items": [
+        {
+          "title": "Travel",
+          "body": "Study programs have taken me to Singapore and to Innsbruck in the Austrian Alps.",
+          "image": "assets/photo-fountain.jpg",
+          "imageAlt": "Leno in front of a fountain with a golden chariot on top"
+        },
+        {
+          "title": "Sports",
+          "body": "Sports lover, with a research interest in injury prevention to match."
+        },
+        {},
+        {},
+        {},
+        {}
+      ]
+    },
+    {
       "id": "cv",
       "title": "CV",
       "layout": "cv",

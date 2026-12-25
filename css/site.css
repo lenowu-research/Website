@@ -83,6 +83,7 @@ main li::marker{color:var(--red)}
 .cards:has(img){align-items:start}
 .card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
 .card>img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 45%}
+.card>.slot{aspect-ratio:3/2;display:grid;place-items:center;background:var(--panel);color:var(--soft)}
 .card>div{padding:20px;display:flex;flex-direction:column;flex:1}
 .card>div>*{margin-top:0}
 .card .row{display:flex;justify-content:space-between;align-items:baseline;gap:14px}

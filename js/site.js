@@ -58,10 +58,13 @@
   const date = i => i.date ? `<span class="date">${esc(i.date)}</span>` : '';
   const head = i => i.title ? `<h3>${esc(i.title)}</h3>` : '';
 
+  const card = (i, slot = '') => `<article class="card">${image(i) || slot}<div>
+      <div class="row">${head(i)}${date(i)}</div>${sub(i.subtitle)}${rich(i.body)}${tags(i)}${links(i)}</div></article>`;
+
   const layouts = {
     text: l => l.map(i => `<div class="prose">${image(i)}${head(i)}${rich(i.body)}${links(i)}</div>`).join(''),
-    cards: l => `<div class="cards">${l.map(i => `<article class="card">${image(i)}<div>
-      <div class="row">${head(i)}${date(i)}</div>${sub(i.subtitle)}${rich(i.body)}${tags(i)}${links(i)}</div></article>`).join('')}</div>`,
+    cards: l => `<div class="cards">${l.map(i => card(i)).join('')}</div>`,
+    photos: l => `<div class="cards">${l.map(i => card(i, preview ? '<p class="slot">Photo goes here</p>' : '')).join('')}</div>`,
     timeline: l => `<ol class="time">${l.map(i => `<li>${date(i) || '<span class="date"></span>'}<div>
       ${head(i)}${sub(i.subtitle)}${rich(i.body)}${image(i)}${tags(i)}${links(i)}</div></li>`).join('')}</ol>`,
     list: l => `<ul class="list">${l.map(i => {
@@ -104,7 +107,8 @@
       </ul></div>`;
 
     const show = site.sections.map(s => {
-      const items = (s.items || []).filter(filled);
+      // Photo cards still to be filled in show only in the edit page's preview.
+      const items = (s.items || []).filter(i => filled(i) || (preview && s.layout === 'photos'));
       const empty = !items.length && !s.intro && !(s.layout === 'cv' && url(p.cv));
       return { s, items, empty };
     }).filter(x => x.s.visible !== false && (preview || !x.empty));

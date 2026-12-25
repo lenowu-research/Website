@@ -10,6 +10,7 @@
   const KINDS = {
     text: ['Text', 'Paragraphs, with a photo if you like', ['title', 'body', 'image', 'links']],
     cards: ['Cards', 'Projects, hobbies, anything with a short summary', ['title', 'subtitle', 'date', 'body', 'pdfs', 'tags', 'links', 'image']],
+    photos: ['Photo cards', 'Photos with a title and what you did below', ['image', 'title', 'date', 'body']],
     timeline: ['Timeline', 'Jobs, degrees, trips, in date order', ['title', 'subtitle', 'date', 'body', 'tags', 'links', 'image']],
     list: ['List', 'One line each: awards, talks, news', ['title', 'date', 'links']],
     gallery: ['Photo gallery', 'A grid of photos with captions', ['image', 'title']],
@@ -264,7 +265,7 @@
       const rename = () => { sum.textContent = nameOf(i, k); };
       const body = el('div', {}, ...kind[2].map(f =>
         f === 'tags' ? tagField(i) : f === 'pdfs' ? pdfField(i) : f === 'links' ? linkField(i, s.layout === 'list' ? 1 : 9) : f === 'image' ? imageField(i, 'image', 'imageAlt')
-          : field(f === 'subtitle' && s.layout === 'publications' ? 'Authors' : f === 'title' && s.layout === 'gallery' ? 'Caption' : NAMES[f], i, f,
+          : field(f === 'subtitle' && s.layout === 'publications' ? 'Authors' : f === 'title' && s.layout === 'gallery' ? 'Caption' : f === 'body' && s.layout === 'photos' ? 'What you did' : NAMES[f], i, f,
             { area: f === 'body' ? 6 : 0, after: rename })),
         el('div', { className: 'bar' },
           btn('Move up', () => { openItems = new Set([k - 1]); edit(() => move(s.items, k, k - 1)); }, { disabled: k === 0 }),
