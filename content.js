@@ -31,7 +31,7 @@ window.SITE = {
       "intro": "",
       "items": [
         {
-          "body": "I am a first-year PhD student in Mechanical Science and Engineering at the University of Illinois Urbana-Champaign, advised by Callan Luetkemeyer. I study soft-tissue mechanics, biomechanics and injury prevention: how musculoskeletal tissue behaves, and how it gets injured.\n\nMy methods include experimental mechanics, ultrasound-based measurement, wearable sensing, computational modeling (Virtual Fields Method) and AI-driven data analysis, for tissue assessment, rehabilitation and lower injury risk.\n\nBefore Illinois I earned my BS in Mechanical Engineering at Purdue, where I moved from 3D printing, to underwater acoustics, to a wearable ultrasound brace for the Achilles tendon."
+          "body": "I am a first-year PhD student in Mechanical Science and Engineering at the University of Illinois Urbana-Champaign, advised by Callan Luetkemeyer in the Image-Based Biomechanics (IBB) Laboratory. I study soft-tissue mechanics, biomechanics and injury prevention: how musculoskeletal tissue behaves, and how it gets injured.\n\nMy PhD research has two parts. The first improves the Virtual Fields Method, which turns images of a deforming tissue into its material properties. The second asks how those properties change as repeated loading causes microdamage, so that damage can be found before it becomes an injury.\n\nMy methods include experimental mechanics, ultrasound-based measurement, wearable sensing, computational modeling and AI-driven data analysis, for tissue assessment, rehabilitation and lower injury risk.\n\nBefore Illinois I earned my BS in Mechanical Engineering at Purdue, where I moved from 3D printing, to underwater acoustics, to a wearable ultrasound brace for the Achilles tendon."
         }
       ]
     },
@@ -100,6 +100,40 @@ window.SITE = {
               "label": "doi.org/10.1115/1.4063137",
               "url": "https://doi.org/10.1115/1.4063137"
             }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phd-projects",
+      "title": "PhD Research Projects",
+      "layout": "cards",
+      "visible": true,
+      "intro": "I work in the [Image-Based Biomechanics Laboratory](https://publish.illinois.edu/luetkemeyer/), led by Callan Luetkemeyer. The long-term goal is to find soft-tissue microdamage and disease non-invasively, from the way the tissue deforms. That takes a reliable way to turn images into material properties, and an understanding of what those properties say about damage. Each of my projects takes on one of these.",
+      "items": [
+        {
+          "title": "Virtual Fields Method optimization",
+          "subtitle": "Image-Based Biomechanics Laboratory, UIUC",
+          "date": "2026 – present",
+          "body": "**Getting material properties we can trust from images of a deforming tissue.**\n\nThe Virtual Fields Method (VFM) finds constitutive parameters by balancing internal and external virtual work over a measured deformation field. It avoids the repeated finite element simulations that other inverse methods need, but the answer depends on which virtual fields are chosen and how noisy the images are.\n\nI work on choosing those fields better. In the sensitivity-based approach, the fields come from maps of where the stress responds most to each parameter. I am testing it on Ecoflex, a soft silicone, with the Ogden model. The aim is a method that holds up on real soft tissue, which is anisotropic, heterogeneous and hard to test.",
+          "tags": [
+            "Virtual Fields Method",
+            "Inverse Methods",
+            "Full-Field Imaging",
+            "Hyperelasticity"
+          ]
+        },
+        {
+          "title": "Soft-tissue modeling of fatigue microdamage",
+          "subtitle": "Image-Based Biomechanics Laboratory, UIUC",
+          "date": "2026 – present",
+          "body": "**How do constitutive parameters evolve as fatigue-induced microdamage builds up?**\n\nWalking alone loads the tendons and ligaments of the leg thousands of times a day. Repeated loading can leave microdamage in the collagen long before anything tears, and there is no routine way to see it in a patient.\n\nThis project aims to determine which constitutive parameters, such as stiffness and anisotropy, change with microdamage, and how. If the link is consistent, those parameters become mechanical biomarkers: a way to measure tissue health without a biopsy, and to adjust training or treatment before an overuse injury happens.",
+          "tags": [
+            "Constitutive Modeling",
+            "Fatigue",
+            "Microdamage",
+            "Tendon and Ligament",
+            "Injury Prevention"
           ]
         }
       ]

@@ -89,6 +89,7 @@ main li::marker{color:var(--red)}
 .card .date{flex:none}
 .card .sub{margin:2px 0 10px}
 .card .row+p:not(.sub){margin-top:6px}
+.card .row~p:not(.sub)+p{margin-top:12px}
 .card .tags{margin-top:auto;padding-top:16px}
 .card .tags li{padding:2px 9px}
 .card .links,.card .pdfs{margin-top:12px}
