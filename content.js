@@ -31,7 +31,42 @@ window.SITE = {
       "intro": "",
       "items": [
         {
-          "body": "I am a first-year PhD student in Mechanical Science and Engineering at the University of Illinois Urbana-Champaign, advised by Dr. Callan Luetkemeyer in the Image-Based Biomechanics (IBB) Laboratory. I study how soft tissues such as tendons and ligaments get injured, and how to catch the damage early. My research asks three questions:\n\n**1. Which properties of a tendon or ligament change first under repeated loading, before a standard MRI shows any damage?**\n*Approach:* load tissue over and over, and track how its mechanical properties shift as tiny damage builds up.\n\n**2. How can we turn maps of tissue deformation into material properties, with one reliable answer for each property?**\n*Approach:* improve the Virtual Fields Method, which works backward from how a tissue deforms to what its properties must be, by focusing on the data most sensitive to each property.\n\n**3. Can AI detect tissue fatigue from deformation maps earlier than a stiffness test can?**\n*Approach:* train models on healthy and fatigued tissue, then compare them with conventional stiffness measures.\n\nBefore my PhD studies, I earned my BS in Mechanical Engineering at Purdue, where I moved from 3D printing to underwater acoustics to a wearable ultrasound brace for the Achilles tendon."
+          "body": "I am a first-year PhD student in Mechanical Science and Engineering at the University of Illinois Urbana-Champaign, advised by Dr. Callan Luetkemeyer in the Image-Based Biomechanics (IBB) Laboratory. There are few research questions that I hope to answer in my PhD studies.\n- How musculoskeletal tissue behaves and how it actually \"gets\" injured **BEFORE** current medical image devices (e.g., MRI) can see it.\n- How to best optimize inverse method design (e.g., virtual fields method) parameter identifiability and sensitivity, transforming soft tissue deformation maps to reasonable material properties.\n\n\nBefore my PhD studies, I earned my BS in Mechanical Engineering at Purdue, where I moved from 3D printing to underwater acoustics to a wearable ultrasound brace for the Achilles tendon.",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "id": "phd-projects",
+      "title": "PhD Research Projects",
+      "layout": "cards",
+      "visible": true,
+      "intro": "I work in the [Image-Based Biomechanics (IBB) Laboratory](https://publish.illinois.edu/luetkemeyer/research/), led by Dr. Callan Luetkemeyer. We want to detect microscale signs of disease and injury non-invasively, from the way tissue deforms. That takes a reliable way to turn full-field images into material properties, and an understanding of what those properties say about damage. Each of my projects takes on one of these.",
+      "items": [
+        {
+          "title": "Virtual Fields Method optimization",
+          "subtitle": "Image-Based Biomechanics Laboratory, UIUC",
+          "date": "2026 – present",
+          "body": "**Getting material properties we can trust from images of a deforming tissue.**\n\nThe Virtual Fields Method (VFM) finds constitutive parameters by balancing internal and external virtual work over a measured deformation field. It avoids the repeated finite element simulations that other inverse methods need, but the answer depends on which virtual fields are chosen and how noisy the images are.\n\nI work on choosing those fields better. In the sensitivity-based approach, the fields come from maps of where the stress responds most to each parameter. I am testing it on Ecoflex, a soft silicone, with the Ogden model. The aim is a method that holds up on real soft tissue, which is anisotropic and nonlinear, and on the MRI and ultrasound elastography that can measure it inside the body.",
+          "tags": [
+            "Virtual Fields Method",
+            "Inverse Methods",
+            "Full-Field Imaging",
+            "Hyperelasticity"
+          ]
+        },
+        {
+          "title": "Soft-tissue modeling of fatigue microdamage",
+          "subtitle": "Image-Based Biomechanics Laboratory, UIUC",
+          "date": "2026 – present",
+          "body": "**How do constitutive parameters evolve as fatigue-induced microdamage builds up?**\n\nMany soft-tissue injuries, ACL tears among them, come from microdamage that accumulates over repeated loading, not from a single event. That damage cannot yet be detected in the body, and conventional stiffness measures miss it.\n\nThis project aims to determine how the parameters of a microstructure-informed constitutive model change as the damage grows. A parameter that tracks damage reliably can serve as a mechano-biomarker: a material property, measured from deformation, that reveals change in the collagen matrix. The long-term goal is to find tissue at risk, and adjust training or treatment, before it tears.",
+          "tags": [
+            "Constitutive Modeling",
+            "Fatigue",
+            "Microdamage",
+            "Tendon and Ligament",
+            "Injury Prevention"
+          ]
         }
       ]
     },
@@ -100,40 +135,6 @@ window.SITE = {
               "label": "doi.org/10.1115/1.4063137",
               "url": "https://doi.org/10.1115/1.4063137"
             }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "phd-projects",
-      "title": "PhD Research Projects",
-      "layout": "cards",
-      "visible": true,
-      "intro": "I work in the [Image-Based Biomechanics (IBB) Laboratory](https://publish.illinois.edu/luetkemeyer/research/), led by Dr. Callan Luetkemeyer. We want to detect microscale signs of disease and injury non-invasively, from the way tissue deforms. That takes a reliable way to turn full-field images into material properties, and an understanding of what those properties say about damage. Each of my projects takes on one of these.",
-      "items": [
-        {
-          "title": "Virtual Fields Method optimization",
-          "subtitle": "Image-Based Biomechanics Laboratory, UIUC",
-          "date": "2026 – present",
-          "body": "**Getting material properties we can trust from images of a deforming tissue.**\n\nThe Virtual Fields Method (VFM) finds constitutive parameters by balancing internal and external virtual work over a measured deformation field. It avoids the repeated finite element simulations that other inverse methods need, but the answer depends on which virtual fields are chosen and how noisy the images are.\n\nI work on choosing those fields better. In the sensitivity-based approach, the fields come from maps of where the stress responds most to each parameter. I am testing it on Ecoflex, a soft silicone, with the Ogden model. The aim is a method that holds up on real soft tissue, which is anisotropic and nonlinear, and on the MRI and ultrasound elastography that can measure it inside the body.",
-          "tags": [
-            "Virtual Fields Method",
-            "Inverse Methods",
-            "Full-Field Imaging",
-            "Hyperelasticity"
-          ]
-        },
-        {
-          "title": "Soft-tissue modeling of fatigue microdamage",
-          "subtitle": "Image-Based Biomechanics Laboratory, UIUC",
-          "date": "2026 – present",
-          "body": "**How do constitutive parameters evolve as fatigue-induced microdamage builds up?**\n\nMany soft-tissue injuries, ACL tears among them, come from microdamage that accumulates over repeated loading, not from a single event. That damage cannot yet be detected in the body, and conventional stiffness measures miss it.\n\nThis project aims to determine how the parameters of a microstructure-informed constitutive model change as the damage grows. A parameter that tracks damage reliably can serve as a mechano-biomarker: a material property, measured from deformation, that reveals change in the collagen matrix. The long-term goal is to find tissue at risk, and adjust training or treatment, before it tears.",
-          "tags": [
-            "Constitutive Modeling",
-            "Fatigue",
-            "Microdamage",
-            "Tendon and Ligament",
-            "Injury Prevention"
           ]
         }
       ]
@@ -235,29 +236,6 @@ window.SITE = {
           "date": "Jun 2023 – Aug 2023",
           "body": "- Created more than thirty 3D models of a power distribution box and refined the design in SolidWorks and Abaqus.\n- Tested four specialty glues to critical fracture on MTS and Zwick universal testing machines."
         }
-      ]
-    },
-    {
-      "id": "interests",
-      "title": "Interests",
-      "layout": "photos",
-      "visible": true,
-      "intro": "",
-      "items": [
-        {
-          "title": "Travel",
-          "body": "Study programs have taken me to Singapore and to Innsbruck in the Austrian Alps.",
-          "image": "assets/photo-fountain.jpg",
-          "imageAlt": "Leno in front of a fountain with a golden chariot on top"
-        },
-        {
-          "title": "Sports",
-          "body": "Sports lover, with a research interest in injury prevention to match."
-        },
-        {},
-        {},
-        {},
-        {}
       ]
     },
     {
