@@ -1,6 +1,6 @@
 window.SITE = {
   "profile": {
-    "name": "Shaocheng (Leno) Wu  吴劭诚",
+    "name": "Shaocheng (Leno) Wu      吴劭诚",
     "shortName": "Leno Wu",
     "headline": "Biomechanics PhD student and Huge Sports Lover",
     "motto": "Never the best, but never give up.",
