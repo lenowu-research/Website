@@ -74,6 +74,16 @@
   <p class="end"><button type="button" id="askNo">Cancel</button><button type="button" id="askYes" class="main"></button></p>
 </dialog>
 
+<dialog id="pickBox" aria-labelledby="pickT">
+  <h2 id="pickT"></h2>
+  <p>This part was also updated on the site after you started your draft. Which version do you want? Only the text that differs is shown.</p>
+  <div class="both">
+    <div><b>Your draft</b><pre id="pickMine" tabindex="0"></pre><button type="button" id="useMine">Use my draft</button></div>
+    <div><b>On the site now</b><pre id="pickLive" tabindex="0"></pre><button type="button" id="useLive">Keep the site's version</button></div>
+  </div>
+  <p class="end"><button type="button" data-close>Cancel</button></p>
+</dialog>
+
 <script src="js/edit.js"></script>
 </body>
 </html>

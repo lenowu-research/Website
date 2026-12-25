@@ -294,6 +294,18 @@
     $('askBox').onclose = () => ok(r);
     $('askBox').showModal();
   });
+  const pick = c => new Promise(ok => {
+    const words = v => v == null ? [] : typeof v === 'object'
+      ? Object.entries(v).flatMap(([k, x]) => k === 'visible' ? [x ? 'Shown' : 'Hidden'] : k === 'id' || k === 'layout' ? [] : words(x)) : v === '' ? [] : [String(v)];
+    const only = (a, b) => a == null ? 'Deleted' : words(a).filter(w => !words(b).includes(w)).join('\n\n') || 'Nothing extra. Something was removed or moved here.';
+    $('pickT').textContent = c.name + ' changed in two places';
+    $('pickMine').textContent = only(c.mine, c.live); $('pickLive').textContent = only(c.live, c.mine);
+    let r = null;
+    $('useMine').onclick = () => { r = 'mine'; $('pickBox').close(); };
+    $('useLive').onclick = () => { r = 'live'; $('pickBox').close(); };
+    $('pickBox').onclose = () => ok(r);
+    $('pickBox').showModal();
+  });
   $('kinds').append(...Object.entries(KINDS).map(([k, [name, about]]) => {
     const b = btn('', () => {
       $('addBox').close();
@@ -339,6 +351,33 @@
     if (!(await gh('')).permissions?.push) throw Object.assign(Error('This token belongs to an account that cannot change ' + REPO + '.'), { status: 401 });
   };
 
+  /* ---------- Combining a draft with newer updates on GitHub ---------- */
+  // base is what the draft started from. A part changed on one side only is taken from that side;
+  // a part changed on both sides is a clash, settled by picks[key] = 'mine' or 'live'.
+  function combine(base, mine, live, picks = {}) {
+    const clashes = [];
+    const part = (key, name, b, m, l) => {
+      if (same(m, l) || same(l, b)) return m;
+      if (same(m, b)) return l;
+      if (!picks[key]) clashes.push({ key, name, mine: m, live: l });
+      return picks[key] === 'live' ? l : m;
+    };
+    const profile = {};
+    for (const k of new Set([...Object.keys(live.profile), ...Object.keys(mine.profile)])) {
+      const v = part('profile.' + k, `Profile (${NAMES[k] || k})`, base.profile[k], mine.profile[k], live.profile[k]);
+      if (v !== undefined) profile[k] = v;
+    }
+    const [b, m, l] = [base, mine, live].map(s => s.sections.map(x => x.id));
+    const moved = !same(m.filter(id => b.includes(id)), b.filter(id => m.includes(id)));
+    const [order, rest] = moved ? [[...m], l] : [[...l], m];     // your order wins if you moved something
+    rest.forEach((id, n) => { if (!order.includes(id)) order.splice(order.indexOf(rest[n - 1]) + 1, 0, id); });
+    const sections = order.map(id => {
+      const [x, y, z] = [base, mine, live].map(s => s.sections.find(q => q.id === id));
+      return part(id, (y || z).title || 'Untitled', x, y, z);
+    }).filter(Boolean);
+    return { site: clone({ ...live, ...mine, profile, sections }), clashes };
+  }
+
   let afterSign = null;
   function signIn(then) {
     afterSign = then || null;
@@ -363,16 +402,23 @@
     if (busy || !dirty()) return;
     if (!token) return signIn(publish);
     busy = true; refresh(); document.body.inert = true; say('Publishing…');
-    let msg, bad = false;
+    let msg, bad = false, combined = false;
     try {
       const branch = (await gh('')).default_branch;
       const head = (await gh(`/git/ref/heads/${branch}`)).object.sha;
       const live = await liveSite(head);
-      if (live && !same(live, base) && !same(live, site)) {
+      if (live && !same(live, base)) {
+        const picks = {};
+        let r;
         document.body.inert = false;
-        const yes = await ask('The site changed somewhere else', 'It was updated on GitHub after you started this draft. Publishing now replaces those updates with your version.', 'Publish my version');
-        if (!yes) throw Object.assign(Error('Not published. Your draft is still here.'), { calm: true });
+        while ((r = combine(base, site, live, picks)).clashes.length) {
+          const c = r.clashes[0];
+          if (!(picks[c.key] = await pick(c))) throw Object.assign(Error('Not published. Your draft is still here.'), { calm: true });
+        }
         document.body.inert = true;
+        // Undo would bring back a site without the newer updates, so it starts afresh here.
+        site = r.site; base = clone(live); past = []; future = []; combined = true;
+        if (same(site, live)) throw Object.assign(Error('Nothing to publish: the site already has all of this.'), { calm: true });
       }
       const tree = [{ path: FILE, mode: '100644', type: 'blob', content: pack(site) }];
       for (const path of usedFiles()) {
@@ -384,9 +430,9 @@
       const c = await gh('/git/commits', { message: 'Update site content', tree: t.sha, parents: [head] });
       await gh(`/git/refs/heads/${branch}`, { sha: c.sha }, 'PATCH');
       base = clone(site);
-      msg = 'Published. The public page updates in a minute or two.';
+      msg = `Published${combined ? ', together with the newer updates on the site' : ''}. The public page updates in a minute or two.`;
     } catch (e) { msg = e.message; bad = !e.calm; if (e.status === 401) { signOut(); lock(e.message + ' Your draft is kept.'); } }
-    busy = false; document.body.inert = false; refresh(); say(msg, bad);
+    busy = false; document.body.inert = false; refresh(); if (combined) draw(); say(msg, bad);
   }
 
   /* ---------- Wiring ---------- */
@@ -431,7 +477,13 @@
       await loadFiles();
       let draft = null;
       try { draft = JSON.parse(localStorage.getItem(DRAFT)); } catch { /* unreadable draft */ }
-      if (draft?.site?.profile && Array.isArray(draft.site.sections)) { site = draft.site; base = draft.base; }
+      if (draft?.site?.profile && Array.isArray(draft.site.sections)) {
+        const live = base;
+        site = draft.site; base = draft.base;
+        // Bring an old draft up to date now if nothing clashes; otherwise Publish asks.
+        const r = combine(base, site, live);
+        if (!r.clashes.length) { site = r.site; base = clone(live); }
+      }
       else { site = clone(base); await clearFiles(); }
       lock(''); refresh(); draw();
     } catch (e) {

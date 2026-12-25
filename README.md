@@ -8,7 +8,7 @@ A static site for GitHub Pages. There is nothing to install or build.
 2. Edit the profile, or add, reorder, hide and delete sections. The preview updates as you type.
 3. Press **Publish**.
 
-Drafts stay in your browser until you publish. Publishing makes one commit, and the public page follows in a minute or two.
+Drafts stay in your browser until you publish. Publishing makes one commit, and the public page follows in a minute or two. If the site was updated after you started a draft, publishing keeps those updates and adds yours. It asks you to choose only when the same section changed in both places.
 
 ## Files
 

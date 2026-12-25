@@ -72,6 +72,10 @@ dialog ol{padding-left:22px}dialog li{margin-block:6px}
 #kinds button{text-align:left;padding:12px 14px;line-height:1.35}
 #kinds b{display:block}#kinds span{color:var(--soft);font-size:14px}
 .end{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+#pickBox{width:min(860px,calc(100vw - 32px))}
+.both{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:16px}
+.both>div{display:flex;flex-direction:column;gap:8px}
+.both pre{flex:1;margin:0;padding:12px;max-height:34vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:8px}
 .err{color:var(--red);font-weight:600;margin-top:10px}.err:empty{display:none}
 
 @media(max-width:1000px){
