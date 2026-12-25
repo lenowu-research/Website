@@ -3,7 +3,7 @@ window.SITE = {
     "name": "Shaocheng (Leno) Wu      吴劭诚",
     "shortName": "Leno Wu",
     "headline": "PhD student @ UIUC MechSE ;  BSME @ Purdue",
-    "motto": "Never the best, but never give up.",
+    "motto": "Independent mind, skilled hands, humane heart                         \"独立人格，专业能力，人文精神",
     "photo": "assets/uploads/my15i7wk-linkedln.jpg",
     "photoAlt": "Portrait of Leno Wu",
     "affiliation": "University of Illinois Urbana-Champaign",
