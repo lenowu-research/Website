@@ -37,32 +37,29 @@ window.SITE = {
     },
     {
       "id": "projects",
-      "title": "Projects",
+      "title": "Undergraduate Research Projects",
       "layout": "cards",
       "visible": true,
       "intro": "",
       "items": [
         {
-          "title": "Tendon health monitoring",
-          "subtitle": "Purdue ME capstone, team lead",
-          "date": "2025",
-          "body": "An ankle brace with built-in ultrasound that tracks Achilles tendon condition and injury risk in real time. Second place, Malott Innovation Competition. US patent in review.",
+          "title": "Tendon Health Monitoring System",
+          "subtitle": "Purdue ME capstone, Team Lead and Project Manager",
+          "date": "Fall 2025",
+          "body": "**An ankle brace with built-in ultrasound that tracks Achilles tendon condition and injury risk in real time. **\n",
           "tags": [
             "Ultrasound",
             "MATLAB",
             "CAD",
-            "FEA"
-          ]
-        },
-        {
-          "title": "Sweat-sensing patch",
-          "subtitle": "Shokz, hardware research intern",
-          "date": "2026",
-          "body": "Heating-module research and steadier real-time sweat sensing for a wearable patch, tested in human trials.",
-          "tags": [
-            "Wearables",
-            "IMU",
-            "Signal processing"
+            "FEA",
+            "Signal Processing",
+            "Wearable Devices"
+          ],
+          "links": [
+            {
+              "label": "",
+              "url": "https://engineering.purdue.edu/ME/news/2025/winning-senior-design-projects-involve-autonomous-robots-bacteria-identification-and-achilles-tendon-monitoring"
+            }
           ]
         },
         {
@@ -173,7 +170,7 @@ window.SITE = {
     },
     {
       "id": "experience",
-      "title": "Experience",
+      "title": "Industry Experience",
       "layout": "timeline",
       "visible": true,
       "intro": "",
@@ -185,40 +182,10 @@ window.SITE = {
           "body": "- Led R&D for a heating module, with a literature review on ultrasonic drug delivery, subcutaneous stimulation and thermal sweat induction.\n- Improved signal stability and enabled real-time sweat-data transmission with sliding-window filtering and timed gradient sampling.\n- Set up DMA-based automatic ADC acquisition for long continuous monitoring with less CPU load.\n- Wrote posture-detection logic from IMU data to spot a patch that has flipped or come off.\n- Ran the human trials for two patch designs, from experiment design and recruitment to testing and iteration."
         },
         {
-          "title": "Project manager and team lead",
-          "subtitle": "Tendon Health Monitoring System, Purdue ME capstone",
-          "date": "Aug 2025 – Dec 2025",
-          "body": "- Led the development of an integrated ankle brace and ultrasound platform.\n- Designed a wearable ultrasound interface that improves signal transmission, keeps the user safe and fits the brace geometry.\n- Studied the tendon under controlled static loading to find safe ankle angles, using its acoustic response as an indicator of tendon health.\n- Built the MATLAB signal processing and a custom GUI for continuous, real-time data acquisition."
-        },
-        {
-          "title": "Summer research fellow and undergraduate research assistant",
-          "subtitle": "Meta-Acoustics Lab, Ray W. Herrick Laboratories, Purdue. Advisor: Dr. Junfei Li",
-          "date": "May 2024 – Aug 2025",
-          "body": "- Applied acoustic waveguide theory to design a passive noise panel for offshore wind farm construction.\n- Modeled and optimized polymer structures (PDMS, super-elastic polymers, acrylic) with entrained air in COMSOL.\n- Built a lab-scale sound source that simulates pile driving in a water tank.\n- Made and tested prototypes, measuring sound pressure with and without the barrier from 100 Hz to 20 kHz."
-        },
-        {
-          "title": "Visiting research student",
-          "subtitle": "School of Mechanical and Aerospace Engineering, Nanyang Technological University, Singapore. Advisor: Prof. Hua Li",
-          "date": "Jan 2024 – May 2024",
-          "body": "- Led the design of friction-enhanced joints for modular blocks in energy-storage systems.\n- Modeled the frictional interfaces in Abaqus and checked strength and stability with finite-element simulations.\n- Worked with Imperial College London researchers to evaluate new joint concepts."
-        },
-        {
-          "title": "Volunteer student researcher",
-          "subtitle": "Formula 1 Skid-Block Fabrication Project, Purdue. Advisor: Prof. Liang Pan",
-          "date": "Aug 2023 – Dec 2023",
-          "body": "- Evaluated alternative skid materials for stability and wear resistance against titanium.\n- Made and optimized more than 30 skid-block samples with 3D printing."
-        },
-        {
           "title": "Hardware product engineer intern",
           "subtitle": "Aptiv Shanghai Test Center, Shanghai, China",
           "date": "Jun 2023 – Aug 2023",
           "body": "- Created more than thirty 3D models of a power distribution box and refined the design in SolidWorks and Abaqus.\n- Tested four specialty glues to critical fracture on MTS and Zwick universal testing machines."
-        },
-        {
-          "title": "Undergraduate research assistant",
-          "subtitle": "Additive and Intelligent Manufacturing (AIM) Lab, Purdue. Led by Prof. Huachao Mao and Dr. Yujie Shan",
-          "date": "Oct 2022 – Dec 2023",
-          "body": "- Worked on process optimization for vat polymerization 3D printing.\n- Measured diffraction patterns and optical path differences.\n- Helped design and validate gratings made by two-photon polymerization, analyzing precision limits and secondary grating effects."
         }
       ]
     },
