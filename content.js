@@ -250,7 +250,7 @@ window.SITE = {
         {
           "title": "Travel",
           "body": "Study programs have taken me to Singapore and to Innsbruck in the Austrian Alps.",
-          "image": "assets/photo-fountain.jpg",
+          "image": "",
           "imageAlt": "Leno in front of a fountain with a golden chariot on top"
         },
         {
