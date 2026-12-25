@@ -2,7 +2,7 @@ window.SITE = {
   "profile": {
     "name": "Shaocheng (Leno) Wu      吴劭诚",
     "shortName": "Leno Wu",
-    "headline": "Biomechanics PhD student and Huge Sports Lover",
+    "headline": "PhD student @ UIUC MechSE ;  BSME @ Purdue",
     "motto": "Never the best, but never give up.",
     "photo": "assets/uploads/my15i7wk-linkedln.jpg",
     "photoAlt": "Portrait of Leno Wu",
@@ -31,7 +31,7 @@ window.SITE = {
       "intro": "",
       "items": [
         {
-          "body": "I am a first-year PhD student in Mechanical Science and Engineering at the University of Illinois Urbana-Champaign, advised by Callan Luetkemeyer in the Image-Based Biomechanics (IBB) Laboratory. I study soft-tissue mechanics, biomechanics and injury prevention: how musculoskeletal tissue behaves, and how it gets injured.\n\nMy PhD research has two parts. The first improves the Virtual Fields Method, which turns images of a deforming tissue into its material properties. The second asks how those properties change as repeated loading causes microdamage, so that damage can be found before it becomes an injury.\n\nMy methods include experimental mechanics, ultrasound-based measurement, wearable sensing, computational modeling and AI-driven data analysis, for tissue assessment, rehabilitation and lower injury risk.\n\nBefore Illinois I earned my BS in Mechanical Engineering at Purdue, where I moved from 3D printing, to underwater acoustics, to a wearable ultrasound brace for the Achilles tendon."
+          "body": "I am a first-year PhD student in Mechanical Science and Engineering at the University of Illinois Urbana-Champaign, advised by Dr. Callan Luetkemeyer in the Image-Based Biomechanics (IBB) Laboratory. I study soft-tissue mechanics, biomechanics, and injury prevention: how musculoskeletal tissue behaves and how it gets injured.\n\nMy PhD research has two parts. The first improves the Virtual Fields Method, which turns images of a deforming tissue into its material properties. The second asks how those properties change as repeated loading causes microdamage, so that damage can be found before it becomes an injury.\n\nMy methods include experimental mechanics, computational modeling, inverse method design (Virtual Fields Method), and AI-driven data analysis for tissue assessment, rehabilitation, and lower injury risk.\n\nBefore my PhD studies, I earned my BS in Mechanical Engineering at Purdue, where I moved from 3D printing to underwater acoustics to a wearable ultrasound brace for the Achilles tendon."
         }
       ]
     },
@@ -109,7 +109,7 @@ window.SITE = {
       "title": "PhD Research Projects",
       "layout": "cards",
       "visible": true,
-      "intro": "I work in the [Image-Based Biomechanics (IBB) Laboratory](https://publish.illinois.edu/luetkemeyer/research/), led by Callan Luetkemeyer. We want to detect microscale signs of disease and injury non-invasively, from the way tissue deforms. That takes a reliable way to turn full-field images into material properties, and an understanding of what those properties say about damage. Each of my projects takes on one of these.",
+      "intro": "I work in the [Image-Based Biomechanics (IBB) Laboratory](https://publish.illinois.edu/luetkemeyer/research/), led by Dr. Callan Luetkemeyer. We want to detect microscale signs of disease and injury non-invasively, from the way tissue deforms. That takes a reliable way to turn full-field images into material properties, and an understanding of what those properties say about damage. Each of my projects takes on one of these.",
       "items": [
         {
           "title": "Virtual Fields Method optimization",
@@ -234,25 +234,6 @@ window.SITE = {
           "subtitle": "Aptiv Shanghai Test Center, Shanghai, China",
           "date": "Jun 2023 – Aug 2023",
           "body": "- Created more than thirty 3D models of a power distribution box and refined the design in SolidWorks and Abaqus.\n- Tested four specialty glues to critical fracture on MTS and Zwick universal testing machines."
-        }
-      ]
-    },
-    {
-      "id": "interests",
-      "title": "Interests",
-      "layout": "cards",
-      "visible": true,
-      "intro": "",
-      "items": [
-        {
-          "title": "Travel",
-          "body": "Study programs have taken me to Singapore and to Innsbruck in the Austrian Alps.",
-          "image": "assets/photo-fountain.jpg",
-          "imageAlt": "Leno in front of a fountain with a golden chariot on top"
-        },
-        {
-          "title": "Sports",
-          "body": "Sports lover, with a research interest in injury prevention to match."
         }
       ]
     },
